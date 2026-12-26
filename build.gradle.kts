@@ -56,7 +56,7 @@ mavenPublishing {
     publishToMavenCentral(automaticRelease = true)
     // Подпись отключена локально: GPG-ключа нет, а без publishToMavenLocal
     // нечего проверять. При релизе включается через -PskipSigning=false.
-    if (providers.gradleProperty("skipSigning").getOrElse("true").toBoolean()) { signAllPublications() }
+    if (!providers.gradleProperty("skipSigning").getOrElse("false").toBoolean()) { signAllPublications() }
 
     coordinates(
         groupId = "pw.binom.db",
