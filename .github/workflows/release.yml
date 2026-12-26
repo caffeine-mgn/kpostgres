@@ -12,12 +12,12 @@
 # Kotlin/Native runtime, so there are no native *tests* to run — compile
 # is enough.
 #
-# publish (macos-14) — the release host. macOS is the only Kotlin/Native
+# publish (macos-latest) — the release host. macOS is the only Kotlin/Native
 # host that can build the Apple targets (macosArm64, iosArm64,
 # iosSimulatorArm64), and it cross-builds every other target from one box.
 # That keeps the whole publication in a single Sonatype Central
 # deployment. jvmTest re-runs on the Linux job only — colima-based Docker
-# provisioning on macos-14 is unreliable (UEFI/QEMU firmware errors).
+# provisioning on macos-latest is unreliable (UEFI/QEMU firmware errors).
 #
 # Conventions mirror the rest of the caffeine-mgn/* repos (klua, ksqlite,
 # kdns, kn-clang-compiler-plugin): the GPG key is imported into the system
@@ -121,7 +121,7 @@ jobs:
   # ---------------------------------------------------------------------------
   publish:
     needs: test
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
         - name: Checkout
           uses: actions/checkout@v4
@@ -137,7 +137,7 @@ jobs:
 
         # No Docker on macOS-14: jvmTest was already exercised on the
         # Linux gate job. Provisioning colima here was unreliable on
-        # macos-14 (UEFI/QEMU firmware errors at startup, see first
+        # macos-latest (UEFI/QEMU firmware errors at startup, see first
         # 0.1.0 release run). The Linux job is the test gate; the macOS
         # job is the publication host only.
 
